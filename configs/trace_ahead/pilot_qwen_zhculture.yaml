@@ -1,0 +1,29 @@
+schema_version: trace_ahead_config_v1
+name: qwen_zhculture_pilot
+dataset:
+  input_dir: data/moe_expert_selection_trace/Qwen/Qwen3-235B-A22B-FP8/Chinese-SimpleQA/中华文化
+  model: Qwen3-235B-A22B-FP8
+  workload: Chinese-SimpleQA/中华文化
+split:
+  method: sha256-rank
+  ratios: [0.6, 0.2, 0.2]
+  seed: 0
+predictor:
+  random_seed: 0
+  popularity_alpha: 1.0
+  transition_alpha: 1.0
+  transition_aggregation: mean
+  history_window: 4
+  history_decay: 0.5
+simulator:
+  phase: decode
+  expert_bytes: 1
+  time_model: normalized_layer_slot
+  compute_slots_per_layer: 1.0
+  rho: [0.25, 0.5, 1.0, 2.0, 4.0, 8.0]
+  copy_engines: [1, 2]
+  queue_depth: [1, 2, 4, 8, unlimited]
+  cache_fraction: [0.05, 0.10, 0.20, 0.40, 0.60]
+bootstrap:
+  repeats: 1000
+  seed: 0

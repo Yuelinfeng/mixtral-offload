@@ -1,0 +1,59 @@
+{
+  "schema_version": "foreact_a0_freeze_manifest_v1",
+  "frozen_at_utc": "2026-08-11T04:44:41Z",
+  "status": "a0_1_complete_a0_2_capability_audit_pending",
+  "version_control_revision": null,
+  "version_control_note": "No Git repository was detected at or above /mnt/home/slliu/llf/mixtral-offload; file SHA-256 values are the revision authority for this freeze.",
+  "frozen_documents": {
+    "docs/motivation/故事_final.md": "44d08428f8c212d71e985c8c029023b1d18da3a9045f72d0ce53c451625a7c9f",
+    "docs/moe_trace_ahead_experiment_plan.md": "a9f86f8bfb81f22320fe77d8351ebc87ddb155f52cec32013735eceeb917a329",
+    "runs/trace_ahead/foreact_a0_v1/M4_TEST_RETIREMENT.json": "d38e868553cb6f12ca2d8b57aff9d1a200a287c1a3d4bb4ade9a9d7d969fbab8",
+    "runs/trace_ahead/foreact_a0_v1/A_HOLDOUT_MANIFEST.json": "16d7cfb360b2e435d82ceed1b212cba789ab18f313844c4206f719a90f0021ac",
+    "runs/trace_ahead/foreact_a0_v1/TRACK_A_PREREGISTRATION.md": "98c0e1696a56391296134b08b33a34ceadb02ecfb986b6ed66c733f0d429dbeb"
+  },
+  "primary_a_dev_inputs": {
+    "config": {
+      "path": "configs/trace_ahead/qwen_zhculture_full.yaml",
+      "sha256": "11fe9be9fd66ae4ecc8aa99663291f827daa02e6bf628f9654a1abb79a58d702"
+    },
+    "dataset_manifest_sha256": "127057371bb44324c7a06891c2f66d1452826a3ce44026d19a0fd32ef3da5a21",
+    "split_manifest_sha256": "af200a8c77ee188b5319aab5bb3e961b70bc7c54d5af3a0750395b08a1a0a72d",
+    "split": "validation",
+    "request_count": 57,
+    "transition_model": {
+      "path": "runs/trace_ahead/qwen_zhculture_full_m4_v1/models/transition_counts_train_full_grid_v1.npz",
+      "sha256": "48894eb2d980e0732b3faacc4d7ff95dde39d67b72b323e0d6ae5700920eb0c7"
+    },
+    "transition_validation_records": {
+      "path": "runs/trace_ahead/qwen_zhculture_full_m4_v1/predictors_transition_validation_selected_v1/raw_records_validation.jsonl.gz",
+      "sha256": "7841c1562c69b44aee3d462df7f80027068c9522f306d75e0fe61ba825ceb03a"
+    }
+  },
+  "a_holdout": {
+    "status": "sealed_remote_metadata_only",
+    "model": "Qwen3-235B-A22B-FP8",
+    "workload": "Chinese-SimpleQA/自然与自然科学",
+    "selected_request_count": 64,
+    "selected_relative_filenames_newline_sha256": "2338514ef549f015a4a60b9548361507db0a0549d899052a279030ff51f4f85b",
+    "route_contents_downloaded": false,
+    "route_contents_inspected": false
+  },
+  "decisions_frozen_in_v1": {
+    "primary_forecast": "M4-trained Transition alpha=0.1/max, uniform ahead=1, prefetch_k=4",
+    "primary_speculative_cap": "B16 expert-byte units per decode token, one-token window",
+    "primary_metric": "paired relative normalized TPOT versus same-cell LRU; negative is better",
+    "primary_feasibility": "total H2D no greater than same-cell LRU",
+    "bootstrap_repeats": 10000,
+    "bootstrap_seed": 20260811,
+    "confidence_level": 0.95,
+    "exploratory_cellwise_fdr": 0.05,
+    "m4_test_available_for_new_development": false
+  },
+  "pending_before_full_a_dev": [
+    "Complete A0.2 simulator capability audit.",
+    "Freeze exact state-action transition rules.",
+    "Freeze normalized-coordinate edge-case definitions.",
+    "Freeze the coverage-preserving A-dev design rows and SHA-256.",
+    "Keep A-holdout route contents sealed until all above items are frozen."
+  ]
+}

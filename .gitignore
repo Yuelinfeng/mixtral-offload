@@ -1,0 +1,43 @@
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Editors and operating-system files
+.idea/
+.vscode/
+.DS_Store
+
+# Local logs and temporary files
+*.log
+*.tmp
+*.swp
+
+# Datasets and local paper copies
+/data/
+/papers/
+/ShareGPT_V3_unfiltered_cleaned_split.json
+
+# Generated experiment runs are local by default. Keep only the small,
+# preregistered A0 protocol/audit artifacts under version control.
+/runs/*
+!/runs/trace_ahead/
+/runs/trace_ahead/*
+!/runs/trace_ahead/foreact_a0_v1/
+/runs/trace_ahead/foreact_a0_v1/*
+!/runs/trace_ahead/foreact_a0_v1/*.md
+!/runs/trace_ahead/foreact_a0_v1/*.json
+
+# Model weights and large generated records
+*.safetensors
+*.ckpt
+*.pth
+*.pt
+*.gguf
+*.onnx
+*.jsonl
+*.jsonl.gz

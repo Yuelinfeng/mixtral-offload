@@ -1,0 +1,10 @@
+schema_version: trace_ahead_config_v1
+name: cross_subject
+dataset:
+  root: data/moe_expert_selection_trace/Qwen/Qwen3-235B-A22B-FP8/Chinese-SimpleQA
+  selection: frozen_manifest_per_subject
+protocol:
+  split: sha256-bucket
+  ratios: [0.6, 0.2, 0.2]
+  primary_phase: decode
+  cache_comparison: normalized_fraction

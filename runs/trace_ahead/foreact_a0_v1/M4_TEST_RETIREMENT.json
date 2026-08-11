@@ -1,0 +1,56 @@
+{
+  "schema_version": "foreact_m4_test_retirement_v1",
+  "created_at_utc": "2026-08-11T04:42:57Z",
+  "status": "retired_from_all_future_development",
+  "reason": "The 70-request M4 test split was released for the frozen M4 evaluation and can no longer serve as an unseen development or confirmatory set for ForeAct Track A.",
+  "m4_root": "runs/trace_ahead/qwen_zhculture_full_m4_v1",
+  "source": {
+    "dataset_repo": "core12345/MoE_expert_selection_trace",
+    "dataset_revision": "27febb7b2d24169560a9f6f83d38eb53f94916cf",
+    "model": "Qwen3-235B-A22B-FP8",
+    "workload": "Chinese-SimpleQA/中华文化",
+    "split_method": "sha256-bucket",
+    "train_requests": 199,
+    "validation_requests": 57,
+    "test_requests": 70
+  },
+  "allowed_uses": [
+    "Reproduce the already frozen M4 tables without changing parameters or policies.",
+    "Verify artifact integrity and audit previously reported M4 claims.",
+    "Quote M4 results explicitly as frozen preliminary evidence."
+  ],
+  "forbidden_uses": [
+    "Select or tune a Track A coordinate, threshold, region, action, budget, controller, or plotting protocol.",
+    "Choose among simulator implementations or bug-fix alternatives by their M4 test outcome.",
+    "Use any M4 test result as A-dev, A-holdout, controller validation, or paper-level confirmation.",
+    "Merge M4 test requests into a new split and describe them as unseen."
+  ],
+  "integrity": {
+    "tree_hash_method": "From the recorded directory: find . -type f -print0 | sort -z | xargs -0 sha256sum; SHA-256 the resulting relative-path digest stream.",
+    "full_tree_sha256": "8d99d547f566e3659a3c2a5c0d15069cdd7da6bd94cd5eefcea70f2486d7f9a5",
+    "full_tree_file_count": 429,
+    "full_tree_bytes": 2945947570,
+    "test_system_tree_sha256": "cf9876da780e90c84d812a1ee89ccccc0fbaf32e81f7413f1b82a21e88e1715a",
+    "test_system_file_count": 40,
+    "test_system_bytes": 752744,
+    "test_bootstrap_tree_sha256": "13885f7203509bd4d0878dd25162b021082a341b036c42437013d32b4ad6c202",
+    "test_bootstrap_file_count": 16,
+    "test_bootstrap_bytes": 69909,
+    "transition_test_tree_sha256": "b93ddbcc090613aca35af7b65180a35ea4e18531151a567c1f145c0f31061368",
+    "transition_test_file_count": 8,
+    "transition_test_bytes": 668213765,
+    "hybrid_test_tree_sha256": "a370bf8f9e9c60cd73d296ad019790cfdc0da672dc3080b23ce1aa72328dbd3a",
+    "hybrid_test_file_count": 8,
+    "hybrid_test_bytes": 636613896
+  },
+  "key_artifacts": {
+    "M4_DATA_PROVENANCE.md": "f423f6f83079ed43b4c8a62c99f6e73b52b2aebd6b9f3bd3510a71f3de84464a",
+    "M4_SELECTION_PROTOCOL.md": "5610045914630e19e35d43613844eec9ebab66b25e30042e086a7514528e300e",
+    "M4_FROZEN_PARAMETERS.json": "ca241fc1b481e4b739ef9f425e4c9b0f98c71e51e1912b994830bae04162ba31",
+    "M4_FULL_SUBJECT_RESULT.md": "bbf63057fde431e12a7c0fcaed967de35d179d1d453ff4674b4e8a99f20a56ec",
+    "dataset_manifest.json": "127057371bb44324c7a06891c2f66d1452826a3ce44026d19a0fd32ef3da5a21",
+    "split_manifest.json": "af200a8c77ee188b5319aab5bb3e961b70bc7c54d5af3a0750395b08a1a0a72d",
+    "validation_report.json": "b219b036bb7333a50b99d6dea033afdb64fcd525f9d8c9d8d9d974240bc04b10",
+    "environment.json": "1937642fb7e7f5cf9bc3327e251bfca9286fbe35b2803d07707c39a1af5d899b"
+  }
+}
